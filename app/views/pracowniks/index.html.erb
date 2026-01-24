@@ -1,0 +1,47 @@
+<!--<p style="color: green"><%#= notice %></p>-->
+
+<%# content_for :title, "Pracowniks" %>
+
+<!--<h1>Pracowniks</h1>-->
+
+<!--<div id="pracowniks">-->
+  <%# @pracowniks.each do |pracownik| %>
+    <%#= render pracownik %>
+<!--    <p>-->
+      <%#= link_to "Show this pracownik", pracownik %>
+<!--    </p>-->
+  <%# end %>
+<!--</div>-->
+
+<%#= link_to "New pracownik", new_pracownik_path %>
+
+<h1>Pracownicy</h1>
+
+<table border="1" cellpadding="8">
+  <thead>
+  <tr>
+    <th>Imię</th>
+    <th>Nazwisko</th>
+    <th>Stanowisko</th>
+    <th>Akcje</th>
+  </tr>
+  </thead>
+  <tbody>
+  <% @pracowniks.each do |p| %>
+    <tr>
+      <td><%= p.imie %></td>
+      <td><%= p.nazwisko %></td>
+      <td><%= p.stanowisko %></td>
+      <td>
+        <%= link_to "Pokaż", p %> |
+        <%= link_to "Edytuj", edit_pracownik_path(p) %> |
+        <%= link_to "Usuń", p, data: { turbo_method: :delete, confirm: "Na pewno?" } %>
+      </td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+
+<br>
+<%= link_to "Dodaj pracownika", new_pracownik_path %>
+

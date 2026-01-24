@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Umiejetnoscs" %>
+
+<h1>Umiejętności</h1>
+
+<div id="umiejetnoscs">
+  <% @umiejetnoscs.each do |umiejetnosc| %>
+    <%= render umiejetnosc %>
+    <p>
+      <%= link_to "Show this umiejetnosc", umiejetnosc %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New umiejetnosc", new_umiejetnosc_path %>

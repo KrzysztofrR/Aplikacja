@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  pracownik: one
+  projekt: one
+
+two:
+  pracownik: two
+  projekt: two

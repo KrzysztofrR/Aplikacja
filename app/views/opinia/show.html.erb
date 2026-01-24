@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @opinium %>
+
+<div>
+  <%= link_to "Edit this opinium", edit_opinium_path(@opinium) %> |
+  <%= link_to "Back to opinia", opinia_path %>
+
+  <%= button_to "Destroy this opinium", @opinium, method: :delete %>
+</div>

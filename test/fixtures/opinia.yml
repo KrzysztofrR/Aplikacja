@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  Pracownik: one
+  ocena: 1
+  komentarz: MyText
+
+two:
+  Pracownik: two
+  ocena: 1
+  komentarz: MyText

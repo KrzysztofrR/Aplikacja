@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @umiejetnosc %>
+
+<div>
+  <%= link_to "Edit this umiejetnosc", edit_umiejetnosc_path(@umiejetnosc) %> |
+  <%= link_to "Back to umiejetnoscs", umiejetnoscs_path %>
+
+  <%= button_to "Destroy this umiejetnosc", @umiejetnosc, method: :delete %>
+</div>
