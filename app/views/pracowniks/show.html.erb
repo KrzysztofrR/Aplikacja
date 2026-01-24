@@ -1,0 +1,33 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @pracownik %>
+
+<div>
+  <%= link_to "Edit this pracownik", edit_pracownik_path(@pracownik) %> |
+  <%= link_to "Back to pracowniks", pracowniks_path %>
+
+  <%= button_to "Destroy this pracownik", @pracownik, method: :delete %>
+</div>
+
+<hr>
+<p>
+  <strong>Umiejętności pracownika:</strong>
+</p>
+<ul>
+  <% if @pracownik.umiejetnoscs.any? %>
+    <% @pracownik.umiejetnoscs.each do |umiejetnosc| %>
+      <li><%= umiejetnosc.nazwa %></li>
+    <% end %>
+  <% else %>
+    <li>Brak przypisanych umiejętności</li>
+  <% end %>
+</ul>
+<h2>Opinie</h2>
+
+<div id="opinie">
+  <%= render @pracownik.opinia %>
+</div>
+
+<turbo-frame id="nowa_opinia">
+  <%= render "opinia/form", opinium: Opinium.new(pracownik_id: @pracownik.id) %>
+</turbo-frame>

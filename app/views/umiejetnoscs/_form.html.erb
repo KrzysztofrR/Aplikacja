@@ -1,0 +1,22 @@
+<%= form_with(model: umiejetnosc) do |form| %>
+  <% if umiejetnosc.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(umiejetnosc.errors.count, "error") %> prohibited this umiejetnosc from being saved:</h2>
+
+      <ul>
+        <% umiejetnosc.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :nazwa, style: "display: block" %>
+    <%= form.text_field :nazwa %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

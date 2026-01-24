@@ -1,0 +1,27 @@
+<%= form_with(model: projekt) do |form| %>
+  <% if projekt.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(projekt.errors.count, "error") %> prohibited this projekt from being saved:</h2>
+
+      <ul>
+        <% projekt.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :nazwa, style: "display: block" %>
+    <%= form.text_field :nazwa %>
+  </div>
+
+  <div>
+    <%= form.label :opis, style: "display: block" %>
+    <%= form.textarea :opis %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

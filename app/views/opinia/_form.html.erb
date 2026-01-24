@@ -1,0 +1,31 @@
+<%= form_with(model: opinium) do |form| %>
+  <% if opinium.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(opinium.errors.count, "error") %> prohibited this opinium from being saved:</h2>
+
+      <ul>
+        <% opinium.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>Z
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.hidden_field :pracownik_id, value: opinium.pracownik_id %>
+  </div>
+
+  <div>
+    <%= form.label :ocena, style: "display: block" %>
+    <%= form.number_field :ocena %>
+  </div>
+
+  <div>
+    <%= form.label :komentarz, style: "display: block" %>
+    <%= form.text_area :komentarz %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

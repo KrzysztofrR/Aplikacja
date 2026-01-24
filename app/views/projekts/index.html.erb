@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Projekts" %>
+
+<h1>Projekty</h1>
+
+<div id="projekts">
+  <% @projekts.each do |projekt| %>
+    <%= render projekt %>
+    <p>
+      <%= link_to "Show this projekt", projekt %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New projekt", new_projekt_path %>

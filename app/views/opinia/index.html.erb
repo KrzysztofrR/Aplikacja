@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Opinia" %>
+
+<h1>Opinia</h1>
+
+<div id="opinia">
+  <% @opinia.each do |opinium| %>
+    <%= render opinium %>
+    <p>
+      <%= link_to "Show this opinium", opinium %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New opinium", new_opinium_path %>
