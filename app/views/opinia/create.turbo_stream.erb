@@ -1,0 +1,11 @@
+<turbo-stream action="append" target="opinie">
+  <template>
+    <%= render @opinium %>
+  </template>
+</turbo-stream>
+
+<turbo-stream action="replace" target="nowa_opinia">
+  <template>
+    <%= render "opinia/form", opinium: Opinium.new(pracownik: @opinium.pracownik) %>
+  </template>
+</turbo-stream>
